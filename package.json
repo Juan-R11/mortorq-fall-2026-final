@@ -1,0 +1,10 @@
+{
+  "name": "mortorq-pick-list",
+  "version": "0.1.0",
+  "description": "Offline scouting pick-list: rank teams from match data",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT"
+}
