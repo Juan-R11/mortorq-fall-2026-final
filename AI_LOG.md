@@ -22,4 +22,4 @@ Tool: Claude (Anthropic), used in chat. Claude also pushed the first commits to 
 ## 2026-12-15: Team comparison (missing acceptance criterion)
 - **Asked for:** check the repo against the kickoff issue; AI found the "compare two teams side by side" criterion was not built and added it.
 - **What AI produced:** `compareTeams()` in `src/ranking.js`, two tests, and a compare section on the page.
-- **Reviewed / changed by me:** Not yet reviewed by me when this entry was written.
+- **Reviewed / changed by me:** I ran the comparison feature in the browser, checked that 5678 vs 1234 shows the expected differences, and demonstrated it in my demo video. I did not change the code.
