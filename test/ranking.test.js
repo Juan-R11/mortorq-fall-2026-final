@@ -49,7 +49,7 @@ test('rankTeams ranks by average total on the sample data', () => {
   const { records, errors } = parseCsv(readFileSync(new URL('../data/sample-matches.csv', import.meta.url), 'utf8'));
   assert.equal(errors.length, 0);
   const ranked = rankTeams(records);
-  // 5678 averages 43.5, 1234 averages 33.67, 9012 averages 31.0, 3456 averages 10
+  // 5678 averages 43.5, 1234 averages 33.67, 9012 averages 32.7, 3456 averages 10
   assert.deepEqual(ranked.map((r) => r.team), [5678, 1234, 9012, 3456]);
   assert.equal(ranked[0].rank, 1);
   assert.equal(ranked[0].total, 43.5);
