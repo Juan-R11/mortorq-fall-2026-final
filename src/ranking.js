@@ -87,3 +87,16 @@ export function rankTeams(records, metric = 'total') {
   rows.sort((a, b) => b[metric] - a[metric] || b.matches - a.matches || a.team - b.team);
   return rows.map((row, i) => ({ rank: i + 1, ...row }));
 }
+
+// Compares two teams side by side using rankTeams() output.
+// Returns { a, b, diff } where diff[field] = a[field] - b[field] for each stat.
+export function compareTeams(rows, teamA, teamB) {
+  const a = rows.find((r) => r.team === Number(teamA));
+  const b = rows.find((r) => r.team === Number(teamB));
+  if (!a) throw new Error(`team ${teamA} not found`);
+  if (!b) throw new Error(`team ${teamB} not found`);
+  if (a.team === b.team) throw new Error('choose two different teams');
+  const diff = {};
+  for (const field of ['matches', ...NUMERIC_FIELDS, 'total']) diff[field] = a[field] - b[field];
+  return { a, b, diff };
+}

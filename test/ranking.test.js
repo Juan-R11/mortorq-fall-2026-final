@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { validateRecord, parseCsv, rankTeams } from '../src/ranking.js';
+import { validateRecord, parseCsv, rankTeams, compareTeams } from '../src/ranking.js';
 
 test('validateRecord accepts a good record and computes total', () => {
   const r = validateRecord({ team: '254', match: '1', auto: '5', teleop: '10', endgame: '2' });
@@ -73,4 +73,21 @@ test('rankTeams breaks ties by matches played, then team number', () => {
 test('rankTeams handles empty input and rejects unknown metric', () => {
   assert.deepEqual(rankTeams([]), []);
   assert.throws(() => rankTeams([], 'bogus'), /unknown metric/);
+});
+
+test('compareTeams returns both teams and the difference (a minus b)', () => {
+  const { records } = parseCsv(readFileSync(new URL('../data/sample-matches.csv', import.meta.url), 'utf8'));
+  const rows = rankTeams(records);
+  const { a, b, diff } = compareTeams(rows, 5678, 1234);
+  assert.equal(a.team, 5678);
+  assert.equal(b.team, 1234);
+  assert.equal(diff.total, a.total - b.total);
+  assert.ok(diff.total > 0);
+});
+
+test('compareTeams rejects unknown teams and identical teams', () => {
+  const rows = rankTeams([{ team: 1, match: 1, auto: 1, teleop: 1, endgame: 1, total: 3 },
+                          { team: 2, match: 1, auto: 2, teleop: 2, endgame: 2, total: 6 }]);
+  assert.throws(() => compareTeams(rows, 1, 99), /not found/);
+  assert.throws(() => compareTeams(rows, 1, 1), /different/);
 });
