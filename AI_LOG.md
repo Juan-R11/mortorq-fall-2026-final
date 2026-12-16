@@ -2,8 +2,6 @@
 
 Tool: Claude (Anthropic), used in chat. Claude also pushed the first commits to this repo, which is why those commits show the author "Claude".
 
-> NOTE TO SELF (delete before submitting): fill in the "Reviewed / changed by me" lines with what you actually did. Do not leave claims here that you cannot explain.
-
 ## 2026-12-15: Core ranking logic and tests
 - **Asked for:** a solo web-dev scouting tool; core logic to validate rows, parse CSV and rank teams, plus tests.
 - **What AI produced:** `src/ranking.js`, `test/ranking.test.js`, `data/sample-matches.csv`, `package.json`.
