@@ -3,7 +3,7 @@
 An offline scouting tool that loads match data from a CSV and ranks teams, so the strategy lead can build a pick list during alliance selection.
 
 **Who uses it:** the scouting team (upload and review data), the strategy team (compare and pick alliance partners) and the drive team (prepare for upcoming matches).
-**Demo video:** TODO (add link before submitting)
+**Demo video:** https://youtu.be/qr8DflMrzDQ
 
 ## What it does
 - Loads a CSV of match records (team, match, auto, teleop, endgame points).
