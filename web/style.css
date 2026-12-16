@@ -16,3 +16,4 @@ th.sorted::after { content:" \25BE"; color:var(--accent); }
 th.sorted.asc::after { content:" \25B4"; }
 #errors { color:var(--warn); font-size:.85rem; }
 #status { color:var(--muted); }
+#compare{margin-top:24px} #compare th{cursor:default} #compare td:first-child,#compare th:first-child{text-align:left}

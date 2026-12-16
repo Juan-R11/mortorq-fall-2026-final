@@ -1,4 +1,4 @@
-import { parseCsv, rankTeams } from '../src/ranking.js';
+import { parseCsv, rankTeams, compareTeams } from '../src/ranking.js';
 
 const $ = (id) => document.getElementById(id);
 let records = [];
@@ -30,6 +30,40 @@ function render() {
   }
 }
 
+function renderCompare() {
+  const rows = rankTeams(records, 'total');
+  const section = $('compare');
+  section.hidden = rows.length < 2;
+  if (rows.length < 2) return;
+  const selA = $('teamA');
+  const selB = $('teamB');
+  const prevA = selA.value;
+  const prevB = selB.value;
+  for (const sel of [selA, selB]) {
+    sel.replaceChildren(...rows.map((r) => new Option(r.team, r.team)));
+  }
+  selA.value = rows.some((r) => String(r.team) === prevA) ? prevA : rows[0].team;
+  selB.value = rows.some((r) => String(r.team) === prevB) ? prevB : rows[1].team;
+  const table = $('compare-table');
+  try {
+    const { a, b, diff } = compareTeams(rows, selA.value, selB.value);
+    $('compare-msg').textContent = '';
+    $('head-a').textContent = `Team ${a.team}`;
+    $('head-b').textContent = `Team ${b.team}`;
+    const fmt = (n) => (Number.isInteger(n) ? n : n.toFixed(1));
+    table.tBodies[0].replaceChildren(...['matches', 'auto', 'teleop', 'endgame', 'total'].map((k) => {
+      const tr = document.createElement('tr');
+      const cells = [k[0].toUpperCase() + k.slice(1), fmt(a[k]), fmt(b[k]), (diff[k] > 0 ? '+' : '') + fmt(diff[k])];
+      for (const c of cells) { const td = document.createElement('td'); td.textContent = c; tr.append(td); }
+      return tr;
+    }));
+    table.hidden = false;
+  } catch (err) {
+    $('compare-msg').textContent = err.message;
+    table.hidden = true;
+  }
+}
+
 function load(text, label) {
   const result = parseCsv(text);
   records = result.records;
@@ -42,6 +76,7 @@ function load(text, label) {
     ? `${label}: ${records.length} matches loaded, ${result.errors.length} rows skipped.`
     : `${label}: no usable rows. ${result.errors[0] ?? ''}`;
   render();
+  renderCompare();
 }
 
 $('file').addEventListener('change', async (e) => {
@@ -63,6 +98,8 @@ $('sample').addEventListener('click', async () => {
 
 $('metric').addEventListener('change', () => { sortKey = null; render(); });
 $('filter').addEventListener('input', render);
+$('teamA').addEventListener('change', renderCompare);
+$('teamB').addEventListener('change', renderCompare);
 document.querySelector('thead').addEventListener('click', (e) => {
   const key = e.target.dataset?.key;
   if (!key) return;

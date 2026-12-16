@@ -37,6 +37,18 @@
       </thead>
       <tbody></tbody>
     </table>
+    <section id="compare" hidden>
+      <h2>Compare two teams</h2>
+      <div class="controls">
+        <label>Team A <select id="teamA"></select></label>
+        <label>Team B <select id="teamB"></select></label>
+      </div>
+      <p id="compare-msg" role="status"></p>
+      <table id="compare-table" hidden>
+        <thead><tr><th>Stat</th><th id="head-a"></th><th id="head-b"></th><th>A minus B</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
   </main>
   <script type="module" src="app.js"></script>
 </body>
