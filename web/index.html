@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MorTorq Pick List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MorTorq Pick List</h1>
+    <p>Load match data (CSV) and rank teams. Works offline: nothing leaves your device.</p>
+  </header>
+  <main>
+    <section class="controls">
+      <label>Match data CSV <input type="file" id="file" accept=".csv,text/csv"></label>
+      <button type="button" id="sample">Load sample data</button>
+      <label>Rank by
+        <select id="metric">
+          <option value="total">Total</option>
+          <option value="auto">Auto</option>
+          <option value="teleop">Teleop</option>
+          <option value="endgame">Endgame</option>
+        </select>
+      </label>
+      <label>Filter team <input type="search" id="filter" placeholder="e.g. 1234"></label>
+    </section>
+    <p id="status" role="status"></p>
+    <ul id="errors" aria-label="Skipped rows"></ul>
+    <table id="table" hidden>
+      <thead>
+        <tr>
+          <th data-key="rank">#</th><th data-key="team">Team</th><th data-key="matches">Matches</th>
+          <th data-key="auto">Auto</th><th data-key="teleop">Teleop</th>
+          <th data-key="endgame">Endgame</th><th data-key="total">Total</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
