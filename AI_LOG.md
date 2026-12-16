@@ -18,3 +18,8 @@ Tool: Claude (Anthropic), used in chat. Claude also pushed the first commits to 
 ## 2026-12-15: Documentation
 - **Asked for:** drafts of README, DESIGN, TESTING and this log.
 - **Reviewed / changed by me:** I opened and merged the pull requests for these files. I did not rewrite them.
+
+## 2026-12-15: Team comparison (missing acceptance criterion)
+- **Asked for:** check the repo against the kickoff issue; AI found the "compare two teams side by side" criterion was not built and added it.
+- **What AI produced:** `compareTeams()` in `src/ranking.js`, two tests, and a compare section on the page.
+- **Reviewed / changed by me:** Not yet reviewed by me when this entry was written.

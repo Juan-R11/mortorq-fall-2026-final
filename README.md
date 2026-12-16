@@ -2,13 +2,14 @@
 
 An offline scouting tool that loads match data from a CSV and ranks teams, so the strategy lead can build a pick list during alliance selection.
 
-**Who uses it:** the scouting/strategy lead in the stands and at alliance selection.
+**Who uses it:** the scouting team (upload and review data), the strategy team (compare and pick alliance partners) and the drive team (prepare for upcoming matches).
 **Demo video:** TODO (add link before submitting)
 
 ## What it does
 - Loads a CSV of match records (team, match, auto, teleop, endgame points).
 - Averages each team's matches and ranks teams by Total, Auto, Teleop or Endgame.
 - Lets you filter by team number and click any column header to re-sort.
+- Compares any two teams side by side, with the difference for each stat.
 - Skips bad rows (typos, missing values) and lists them by line number instead of crashing.
 - Runs entirely in the browser with no server calls, so it works with no wifi at the venue.
 
